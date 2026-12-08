@@ -1,0 +1,7 @@
+{"id":"f1","account":"demo","source":"lab-a","kind":"auth_failure","at":"2026-01-01T09:00:00Z"}
+{"id":"s1","account":"demo","source":"lab-a","kind":"auth_success","at":"2026-01-01T09:06:00Z"}
+{"id":"f2","account":"demo","source":"lab-a","kind":"auth_failure","at":"2026-01-01T09:03:00Z"}
+{"id":"m1","account":"demo","source":"helpdesk-demo","kind":"mfa_reset","at":"2026-01-01T09:04:00Z"}
+{"id":"s2","account":"other","source":"lab-a","kind":"auth_success","at":"2026-01-01T09:07:00Z"}
+{"id":"fo","account":"other","source":"lab-a","kind":"auth_failure","at":"2026-01-01T09:05:01Z"}
+{"id":"mo","account":"other","source":"helpdesk-demo","kind":"mfa_reset","at":"2026-01-01T09:06:01Z"}
