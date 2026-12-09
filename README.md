@@ -38,3 +38,29 @@ Dropped arrivals retain their original source coordinates, and all runs use
 the full success-anchor label population to avoid hiding misses. This is an
 offline replay model, not a streaming window engine or a production detection
 accuracy claim.
+
+## Live operator-fed session
+
+Run in the foreground, paste one JSON object from `live-demo.jsonl` per line,
+and watch the JSON result arrive before entering the next line. For a
+reproducible run with the included synthetic evidence:
+
+```sh
+python live.py < live-demo.jsonl
+python -m unittest -v
+```
+
+Local JSONL stdin adds opaque evidence or labels after a success is available. New out-of-order evidence can change existing cases, so each accepted input emits an incremented revision with added/revised/retracted case IDs, the new evidence digest and labeled-only metrics. Unlabeled anchors are counted separately.
+
+On a typical POSIX terminal Ctrl+D sends EOF; Ctrl+C interrupts a run.
+Sessions are bounded and in-memory. Incomplete records are held until their
+newline arrives; an incomplete record at EOF or validation failure is reported
+without committing proposed state. Exit 2 means an input was rejected; exit 0
+means the input was accepted and does not imply no findings.
+
+**Interview tradeoff:** this is an operator-owned, bounded local replay, not
+a SIEM connector or autonomous responder. It favors deterministic evidence
+and explicit correction over high-throughput parsing. Source IDs and
+timestamps are not authenticated; digests identify content but do not prove
+custody. Only use synthetic or explicitly authorized, minimized records.
+AI-assisted live workflow; exercised locally with subprocess tests, not deployed.

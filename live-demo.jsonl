@@ -1,0 +1,5 @@
+{"event": {"account": "demo", "at": "2026-01-01T09:00:00Z", "id": "f1", "kind": "auth_failure", "source": "lab-a"}, "kind": "evidence"}
+{"event": {"account": "demo", "at": "2026-01-01T09:06:00Z", "id": "s1", "kind": "auth_success", "source": "lab-a"}, "kind": "evidence"}
+{"event": {"account": "demo", "at": "2026-01-01T09:03:00Z", "id": "f2", "kind": "auth_failure", "source": "lab-a"}, "kind": "evidence"}
+{"event": {"account": "demo", "at": "2026-01-01T09:04:00Z", "id": "m1", "kind": "mfa_reset", "source": "helpdesk-demo"}, "kind": "evidence"}
+{"anchor": "s1", "kind": "label", "value": true}
